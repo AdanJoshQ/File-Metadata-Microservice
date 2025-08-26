@@ -1,0 +1,56 @@
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>File Metadata Microservice</title>
+<link rel="stylesheet" href="/public/style.css">
+</head>
+<body>
+<div class="container">
+<h1>File Metadata Microservice</h1>
+<p>Upload a file to see its <strong>name</strong>, <strong>type</strong>, and <strong>size (bytes)</strong>.</p>
+
+
+<form id="uploadForm" action="/api/fileanalyse" method="post" enctype="multipart/form-data">
+<input id="fileInput" type="file" name="upfile" required />
+<input id="button" type="submit" value="Upload" />
+</form>
+
+
+<pre id="result" class="view" hidden></pre>
+
+
+<div class="footer">
+Endpoint: <code>POST /api/fileanalyse</code>
+</div>
+</div>
+
+
+<script>
+const form = document.getElementById('uploadForm');
+const result = document.getElementById('result');
+
+
+form.addEventListener('submit', async (e) => {
+e.preventDefault();
+const data = new FormData(form);
+
+
+try {
+const res = await fetch('/api/fileanalyse', {
+method: 'POST',
+body: data
+});
+
+
+const json = await res.json();
+result.hidden = false;
+result.textContent = JSON.stringify(json, null, 2);
+} catch (err) {
+result.hidden = false;
+result.textContent = JSON.stringify({ error: err.message }, null, 2);
+}
+});
+</script>
+</body>
+</html>
